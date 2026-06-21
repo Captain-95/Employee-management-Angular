@@ -1,0 +1,94 @@
+<div class="page-container">
+  <app-loader *ngIf="loading"></app-loader>
+
+  <!-- @fadeIn — Angular animation trigger -->
+  <div *ngIf="!loading && employee" @fadeIn>
+
+    <!-- Header -->
+    <div class="flex-between mb-lg">
+      <a mat-stroked-button routerLink="/employees">
+        <mat-icon>arrow_back</mat-icon> Back
+      </a>
+      <div class="flex gap-sm">
+        <a mat-stroked-button color="accent" [routerLink]="['/employees', employee.id, 'edit']">
+          <mat-icon>edit</mat-icon> Edit
+        </a>
+        <button mat-stroked-button color="warn" (click)="onDelete()">
+          <mat-icon>delete</mat-icon> Delete
+        </button>
+      </div>
+    </div>
+
+    <div class="detail-grid">
+
+      <!-- Profile Card -->
+      <app-card>
+        <div class="profile-section">
+          <div class="big-avatar">{{ employee.avatar }}</div>
+          <h2>{{ employee.name }}</h2>
+          <p class="role">{{ employee.role }}</p>
+          <span class="status-badge" [ngClass]="'status-' + employee.status">
+            {{ employee.status | titlecase }}
+          </span>
+
+          <mat-divider class="mt-md mb-md"></mat-divider>
+
+          <div class="info-row">
+            <mat-icon>email</mat-icon> <span>{{ employee.email }}</span>
+          </div>
+          <div class="info-row">
+            <mat-icon>phone</mat-icon> <span>{{ employee.phone }}</span>
+          </div>
+          <div class="info-row">
+            <mat-icon>location_on</mat-icon> <span>{{ employee.address }}</span>
+          </div>
+          <div class="info-row">
+            <mat-icon>person</mat-icon> <span>Reports to: {{ employee.manager }}</span>
+          </div>
+        </div>
+      </app-card>
+
+      <!-- Job Details Card -->
+      <div>
+        <app-card title="Job Details" class="mb-md">
+          <div class="detail-fields">
+            <div class="detail-item">
+              <label>Department</label>
+              <span class="dept-badge">{{ employee.department }}</span>
+            </div>
+            <div class="detail-item">
+              <label>Salary</label>
+              <!-- currency pipe: 'INR' code, 'symbol' display (₹), '1.0-0' no decimals -->
+              <strong>{{ employee.salary | currency:'INR':'symbol':'1.0-0' }}</strong>
+            </div>
+            <div class="detail-item">
+              <label>Join Date</label>
+              <!-- date pipe: 'longDate' = June 15, 2022 -->
+              <span>{{ employee.joinDate | date:'longDate' }}</span>
+            </div>
+          </div>
+        </app-card>
+
+        <app-card title="Skills">
+          <div class="skills-list">
+            <!-- mat-chip-set — Material chip tags -->
+            <mat-chip-set>
+              @for (skill of employee.skills; track skill) {
+                <mat-chip>{{ skill }}</mat-chip>
+              }
+            </mat-chip-set>
+          </div>
+        </app-card>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Not found state -->
+  <div *ngIf="!loading && !employee" class="not-found">
+    <mat-icon>person_off</mat-icon>
+    <h3>Employee not found</h3>
+    <a mat-raised-button color="primary" routerLink="/employees">Go Back</a>
+  </div>
+
+</div>

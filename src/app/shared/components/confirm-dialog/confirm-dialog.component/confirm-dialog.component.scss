@@ -1,0 +1,13 @@
+.dialog-container { 
+    min-width: 350px; 
+}
+.dialog-title { 
+    display: flex; 
+    align-items: center; 
+    gap: 8px; 
+}
+
+.mat-dialog-content p { 
+    color: var(--text-secondary); 
+    margin-top: 8px; 
+}

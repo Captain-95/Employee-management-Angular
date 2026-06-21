@@ -1,0 +1,65 @@
+<div class="login-page">
+  <div class="login-card">
+
+    <!-- Brand -->
+    <div class="login-brand">
+      <mat-icon class="brand-icon">business</mat-icon>
+      <h1>EmpManage</h1>
+      <p>Employee Management System</p>
+    </div>
+
+    <!-- 
+      [formGroup] binds the form element to our FormGroup.
+      (ngSubmit) calls our method when Enter or Submit button is pressed.
+    -->
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+
+      <!-- Email Field -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Email</mat-label>
+        <input matInput type="email" formControlName="email" placeholder="admin@company.com">
+        <mat-icon matPrefix>email</mat-icon>
+
+        <!-- 
+          f['email'].invalid && f['email'].touched
+          — only show error after user has clicked on the field
+        -->
+        <mat-error *ngIf="f['email'].errors?.['required']">Email is required</mat-error>
+        <mat-error *ngIf="f['email'].errors?.['email']">Enter a valid email</mat-error>
+      </mat-form-field>
+
+      <!-- Password Field -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Password</mat-label>
+        <!-- [type] dynamically toggles between password and text -->
+        <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password">
+        <mat-icon matPrefix>lock</mat-icon>
+        <!-- Toggle show/hide password -->
+        <button mat-icon-button matSuffix type="button" (click)="hidePassword = !hidePassword">
+          <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+        <mat-error *ngIf="f['password'].errors?.['required']">Password is required</mat-error>
+        <mat-error *ngIf="f['password'].errors?.['minlength']">Minimum 6 characters</mat-error>
+      </mat-form-field>
+
+      <!-- Submit Button -->
+      <button
+        mat-raised-button
+        color="primary"
+        type="submit"
+        class="login-btn"
+        [disabled]="isLoading">
+        <!-- Show spinner when loading -->
+        <mat-spinner *ngIf="isLoading" diameter="20"></mat-spinner>
+        <span *ngIf="!isLoading">Login</span>
+      </button>
+
+    </form>
+
+    <!-- Demo credentials hint -->
+    <div class="demo-hint">
+      <p><strong>Demo:</strong> admin@company.com / admin123</p>
+    </div>
+
+  </div>
+</div>

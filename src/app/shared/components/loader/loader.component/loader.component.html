@@ -1,0 +1,4 @@
+<div class="loader-wrapper" [class.loader--overlay]="overlay">
+      <mat-spinner [diameter]="diameter"></mat-spinner>
+      <p *ngIf="message" class="loader-message">{{ message }}</p>
+</div>

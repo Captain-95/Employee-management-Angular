@@ -1,0 +1,35 @@
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+
+  @media (max-width: 900px) { grid-template-columns: 1fr; }
+}
+
+.fields-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 16px;
+
+  mat-form-field { width: 100%; }
+
+  @media (max-width: 600px) { grid-template-columns: 1fr; }
+}
+
+.status-group {
+  grid-column: 1 / -1;
+  .field-label { font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 8px; }
+}
+
+.radio-group {
+  display: flex; gap: 24px; flex-wrap: wrap;
+}
+
+.skills-container { display: flex; flex-direction: column; gap: 4px; }
+.skill-row { display: flex; align-items: center; gap: 8px; }
+.skill-input { flex: 1; }
+
+.form-actions {
+  display: flex; gap: 16px; justify-content: flex-end;
+  button, a { display: flex; align-items: center; gap: 6px; }
+}

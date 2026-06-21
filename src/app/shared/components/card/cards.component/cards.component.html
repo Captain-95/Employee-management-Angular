@@ -1,0 +1,23 @@
+<div class="card" [class.card--hoverable]="hoverable" [style.padding]="padding">
+
+  <!-- Header area — only shown if title exists OR parent projected content here -->
+  <div class="card__header" *ngIf="title || subtitle">
+    
+    <h3 class="card__title" *ngIf="title">{{ title }}</h3>
+    <p class="card__subtitle" *ngIf="subtitle">{{ subtitle }}</p>
+    
+    <div class="card__actions">
+      <ng-content select="[card-actions]"></ng-content>
+    
+    </div>
+  </div>
+
+  <div class="card__body">
+    <ng-content></ng-content>
+  </div>
+
+  <div class="card__footer">
+    <ng-content select="[card-footer]"></ng-content>
+  </div>
+
+</div>

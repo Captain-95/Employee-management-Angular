@@ -1,0 +1,147 @@
+<div class="page-container">
+
+  <!-- Page Header -->
+  <div class="flex-between mb-lg">
+    <div>
+      <h2>Employees</h2>
+      <p class="text-secondary">
+        Showing {{ dataSource.filteredData.length }} employees
+      </p>
+    </div>
+    <a mat-raised-button color="primary" routerLink="/employees/new">
+      <mat-icon>add</mat-icon> Add Employee
+    </a>
+  </div>
+
+  <!-- Filters Row -->
+  <div class="filters-row mb-md">
+
+    <!-- Search input — bound to searchControl (FormControl) -->
+    <mat-form-field appearance="outline" class="search-field">
+      <mat-label>Search employees...</mat-label>
+      <input matInput [formControl]="searchControl">
+      <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+
+    <!-- Department filter dropdown -->
+    <mat-form-field appearance="outline" class="dept-field">
+      <mat-label>Department</mat-label>
+      <mat-select [formControl]="departmentFilter">
+        <mat-option value="all">All Departments</mat-option>
+        @for (dept of departments; track dept) {
+          <mat-option [value]="dept">{{ dept }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+  </div>
+
+  <!-- Loading -->
+  <app-loader *ngIf="loading"></app-loader>
+
+  <!-- Table -->
+  <div class="table-container" *ngIf="!loading">
+    <table mat-table [dataSource]="dataSource" matSort class="emp-table">
+
+      <!-- Avatar Column -->
+      <ng-container matColumnDef="avatar">
+        <th mat-header-cell *matHeaderCellDef></th>
+        <td mat-cell *matCellDef="let emp">
+          <div class="avatar">{{ emp.avatar }}</div>
+        </td>
+      </ng-container>
+
+      <!-- Name Column — with mat-sort-header for sorting -->
+      <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Name</th>
+        <td mat-cell *matCellDef="let emp">
+          <div class="name-cell">
+            <strong>{{ emp.name }}</strong>
+            <!-- truncate pipe — our custom pipe -->
+            <small class="text-secondary">{{ emp.email | truncate:30 }}</small>
+          </div>
+        </td>
+      </ng-container>
+
+      <!-- Department Column -->
+      <ng-container matColumnDef="department">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Department</th>
+        <td mat-cell *matCellDef="let emp">
+          <span class="dept-badge">{{ emp.department }}</span>
+        </td>
+      </ng-container>
+
+      <!-- Role Column -->
+      <ng-container matColumnDef="role">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Role</th>
+        <td mat-cell *matCellDef="let emp">{{ emp.role }}</td>
+      </ng-container>
+
+      <!-- Salary Column — currency pipe formats the number -->
+      <ng-container matColumnDef="salary">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Salary</th>
+        <td mat-cell *matCellDef="let emp">
+          {{ emp.salary | currency:'INR':'symbol':'1.0-0' }}
+        </td>
+      </ng-container>
+
+      <!-- Status Column -->
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef>Status</th>
+        <td mat-cell *matCellDef="let emp">
+          <span class="status-badge" [ngClass]="'status-' + emp.status">
+            {{ emp.status | titlecase }}
+          </span>
+        </td>
+      </ng-container>
+
+      <!-- Actions Column -->
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>Actions</th>
+        <td mat-cell *matCellDef="let emp">
+          <button mat-icon-button (click)="onView(emp.id)" matTooltip="View Details" color="primary">
+            <mat-icon>visibility</mat-icon>
+          </button>
+          <button mat-icon-button (click)="onEdit(emp.id)" matTooltip="Edit" color="accent">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button mat-icon-button (click)="onDelete(emp)" matTooltip="Delete" color="warn">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <!-- Header and Row definitions -->
+      <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+
+      <!-- 
+        appHighlight — our custom directive on each row!
+        Each row highlights on hover because of the directive.
+        trackBy: trackById — performance optimization
+      -->
+      <tr
+        mat-row
+        *matRowDef="let row; columns: displayedColumns; trackBy: trackById"
+        appHighlight
+        highlightColor="#f3f4fd">
+      </tr>
+
+      <!-- Empty state -->
+      <tr class="mat-row" *matNoDataRow>
+        <td class="mat-cell no-data" [attr.colspan]="displayedColumns.length">
+          <mat-icon>search_off</mat-icon>
+          <p>No employees found</p>
+        </td>
+      </tr>
+
+    </table>
+
+    <!-- Paginator -->
+    <mat-paginator
+      [pageSizeOptions]="[5, 10, 25]"
+      [pageSize]="10"
+      showFirstLastButtons>
+    </mat-paginator>
+  </div>
+
+</div>

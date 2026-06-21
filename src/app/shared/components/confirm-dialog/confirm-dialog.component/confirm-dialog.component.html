@@ -1,0 +1,28 @@
+<div class="dialog-container">
+      <!-- mat-dialog-title — Material directive for proper header styling -->
+      <h2 mat-dialog-title class="dialog-title">
+        <mat-icon [color]="data.type === 'warn' ? 'warn' : 'primary'">
+          {{ data.type === 'warn' ? 'warning' : 'info' }}
+        </mat-icon>
+        {{ data.title }}
+      </h2>
+
+      <!-- mat-dialog-content — Material directive, adds proper padding/scroll -->
+      <mat-dialog-content>
+        <p>{{ data.message }}</p>
+      </mat-dialog-content>
+
+      <!-- mat-dialog-actions — aligns buttons to the right -->
+      <mat-dialog-actions align="end">
+        <!-- dialogRef.close(value) — closes dialog AND sends value back to parent -->
+        <button mat-button (click)="dialogRef.close(false)">
+          {{ data.cancelText ?? 'Cancel' }}
+        </button>
+        <button
+          mat-raised-button
+          [color]="data.type === 'warn' ? 'warn' : 'primary'"
+          (click)="dialogRef.close(true)">
+          {{ data.confirmText ?? 'Confirm' }}
+        </button>
+      </mat-dialog-actions>
+    </div>

@@ -1,0 +1,107 @@
+<div class="page-container">
+
+  <!-- Loading state -->
+  <app-loader *ngIf="loading" message="Loading dashboard..."></app-loader>
+
+  <!-- Content — only shown after loading -->
+  <div *ngIf="!loading && stats">
+
+    <!-- Page header -->
+    <div class="page-header flex-between mb-lg">
+      <div>
+        <!-- authService.currentUser() — reading a Signal in template -->
+        <h2>Welcome back, {{ authService.currentUser()?.name }}!</h2>
+        <p class="text-secondary">Here's what's happening today.</p>
+      </div>
+      <a mat-raised-button color="primary" routerLink="/employees/new">
+        <mat-icon>add</mat-icon> Add Employee
+      </a>
+    </div>
+
+    <!-- Stat cards — grid layout -->
+    <div class="grid-4 mb-lg">
+
+      <!-- 
+        app-card — our reusable component.
+        [title] and [hoverable] are @Input() properties.
+      -->
+      <app-card [hoverable]="true" padding="20px">
+        <div class="stat-card">
+          <div class="stat-icon" style="background: #e8eaf6">
+            <mat-icon style="color: #3f51b5">people</mat-icon>
+          </div>
+          <div>
+            <p class="stat-label">Total Employees</p>
+            <h2 class="stat-value">{{ stats?.totalEmployees }}</h2>
+          </div>
+        </div>
+      </app-card>
+
+      <app-card [hoverable]="true" padding="20px">
+        <div class="stat-card">
+          <div class="stat-icon" style="background: #e8f5e9">
+            <mat-icon style="color: #4caf50">check_circle</mat-icon>
+          </div>
+          <div>
+            <p class="stat-label">Active</p>
+            <h2 class="stat-value" style="color: #4caf50">{{ stats?.activeEmployees }}</h2>
+          </div>
+        </div>
+      </app-card>
+
+      <app-card [hoverable]="true" padding="20px">
+        <div class="stat-card">
+          <div class="stat-icon" style="background: #fce4ec">
+            <mat-icon style="color: #ff4081">business</mat-icon>
+          </div>
+          <div>
+            <p class="stat-label">Departments</p>
+            <h2 class="stat-value">{{ stats?.departments }}</h2>
+          </div>
+        </div>
+      </app-card>
+
+      <app-card [hoverable]="true" padding="20px">
+        <div class="stat-card">
+          <div class="stat-icon" style="background: #fff3e0">
+            <mat-icon style="color: #ff9800">payments</mat-icon>
+          </div>
+          <div>
+            <p class="stat-label">Avg Salary</p>
+            <!-- currency pipe — formats number as currency -->
+            <h2 class="stat-value">{{ stats?.avgSalary | currency:'INR':'symbol':'1.0-0' }}</h2>
+          </div>
+        </div>
+      </app-card>
+
+    </div>
+
+    <!-- Charts row -->
+    <div class="charts-grid">
+
+      <!-- Department Chart -->
+      <app-card title="Employees by Department" subtitle="Headcount per department">
+        <canvas #deptChart></canvas>
+      </app-card>
+
+      <!-- Status Chart -->
+      <app-card title="Employee Status" subtitle="Active vs On Leave vs Inactive">
+        <canvas #salaryChart></canvas>
+      </app-card>
+
+    </div>
+
+    <!-- Quick actions -->
+    <app-card title="Quick Actions" class="mt-lg">
+      <div class="quick-actions">
+        <a mat-stroked-button color="primary" routerLink="/employees">
+          <mat-icon>people</mat-icon> View All Employees
+        </a>
+        <a mat-stroked-button color="accent" routerLink="/employees/new">
+          <mat-icon>person_add</mat-icon> Add New Employee
+        </a>
+      </div>
+    </app-card>
+
+  </div>
+</div>
