@@ -30,6 +30,17 @@
   gap: var(--space-md);
 
   @media (max-width: 800px) { grid-template-columns: 1fr; }
+
+  app-card {
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+
+    canvas {
+      max-height: 350px;
+      flex: 1;
+    }
+  }
 }
 
 .quick-actions {

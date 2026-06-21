@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, ViewChild, ElementRef, AfterViewInit } from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild, ElementRef, AfterViewInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
@@ -34,7 +34,8 @@ export class DashboardComponent {
 
   constructor(
     private empService: EmployeeService,
-    public authService: AuthService
+    public authService: AuthService,
+    private cdr: ChangeDetectorRef
   ) {}
 
 
@@ -48,11 +49,14 @@ export class DashboardComponent {
       this.stats = stats;
       this.deptData = deptData;
       this.loading = false;
+      /* Force change detection and trigger chart building */
+      this.cdr.detectChanges();
+      setTimeout(() => this.buildCharts(), 50);
     });
   }
 
   ngAfterViewInit() {
-    setTimeout(() => this.buildCharts(), 600);
+    /* Charts are built after data loads */
   }
 
   private buildCharts() {
